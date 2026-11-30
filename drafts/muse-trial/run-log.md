@@ -341,3 +341,40 @@
   - 収集サブエージェント4件は全件完了したが、最終結果がハンドオフで届かず、セッションファイルにも全文がなかったため、親側で直接検索して候補を補った。ソース別候補数のうち Hacker News(AI)・Show HN・窓の杜・Publickey・InfoQ は親側で未確認のため0件として記載した
   - 最初の `git push deploy main` がSSH認証で失敗した。原因は ~/.ssh/config が存在せず、デプロイキー指定とプロキシ経由のProxyCommandが読まれていなかったため（11/26初日は動作していた設定が消えていた）。~/.ssh/config を再作成し、さらにホスト鍵検証で止まったため GIT_SSH_COMMAND に StrictHostKeyChecking=accept-new を付けて push し直し、06:37 に成功した。exec 環境で HOME が /root と /home/hatch で揺れる呼び出しがあったため、/root/.ssh にも鍵と設定を置いた
   - 11/26公式版がAnthropicのRust移行を既に掲載していたため、AI欄の候補をOpenAIの11/24記事2本に切り替えた（2日以内に採用できる候補がない欄のため、3日前の記事を採用）
+
+## 2026-11-28
+
+- 開始 / 終了(JST): 06:27 / 07:07（push 未完了。期限 06:55 を超過）
+- push したコミット: b31cb68（ローカルのみ。リモートへは未 push）
+- 承認カード: 出なかった
+- push が完了した時刻(JST): 未完了（06:55 期限切れ）
+- 完走: いいえ（プロキシ経由の SSH が Connection reset で繰り返し失敗し、06:55 までに push できなかった）
+- 人の操作・承認: 0回
+- check.sh: 2回実行。1回目の結果 FAIL（クロス日重複: ASP.NET Idunno記事が 11-24公式版と同一URL）、最終結果 PASS
+- ソース別の候補数(7日以内 / うち2日以内):
+  - 日経新聞: 4 / 4
+  - NewsPicks: 0 / 0（未確認）
+  - TechCrunch: 6 / 1
+  - OpenAI Blog: 3 / 0
+  - Google Research Blog: 3 / 0
+  - Anthropic Blog: 1 / 0
+  - Hacker News(AI): 0 / 0（未確認）
+  - Hacker News(Show HN / Launch HN): 0 / 0（未確認）
+  - Product Hunt: 2 / 0
+  - DevelopersIO: 2 / 2
+  - 窓の杜: 5 / 2
+  - Publickey: 0 / 0（未確認）
+  - LeadDev: 1 / 1
+  - InfoQ: 0 / 0（未確認）
+  - The Hacker News: 9 / 6
+  - IPA: 3 / 0
+- 過去との重複で落とした候補: THN「Hex.pmのRCE」（11-25、11-26公式版と同一URL）、OpenAI「GPT-6のタンパク質設計」（11-24、11-27トライアル版と同一URL）、OpenAI「Shirudo」（11-23、11-27公式版と同一URL）、OpenAI「Healthcareモデル構成」（11-24、11-26公式版と同一URL）、Google Research「Fuse」（11-25、11-26トライアル版と同一URL）、Google Research「Supercharging transformer residual connections」（11-23、11-24公式版と同一出来事）、TechCrunch「AmazonのDecart買収」（11-23、11-23トライアル版と同一出来事）、TechCrunch「CrowdStrikeのZscaler買収」（11-23、11-23トライアル版と同一出来事）、TechCrunch「Supertake」（11-23、11-23トライアル版と同一URL）、THN「GeoServerの2件の脆弱性」（11-25、11-26トライアル版と同一出来事）、THN「Drupal CVE-2026-136716」（11-26、11-27トライアル版と同一URL）、THN「ScreenConnect CVE-2026-84869」（11-24、11-24トライアル版と同一出来事）、THN「ASP.NET Idunno CVE-2026-131914」（11-23、11-24公式版と同一URL。check.sh のクロス日重複で検出）、Anthropic「Messages APIのRust移行」（11-25、11-26公式版と同一URL）、IPA「VMware製品の脆弱性」（11-24、11-24トライアル版と同一出来事）、IPA「PHPの脆弱性」（11-20、11-21トライアル版と同一URL）、IPA「NGINXの複数の脆弱性」（11-19、11-21トライアル版と同一URL）、LeadDev「Engineering leaders can't prove AI is paying off」（11-26、zporigin.leaddev.comドメインのため採用見送り。11-26と同様）
+- 鮮度ルールで落とした候補: TechCrunch「Anthropicの株価がIPO価格を割る」（11-24）はビジネス欄に2日以内候補があるため不採用、窓の杜「Firefox 161」（11-25）・「Thunderbird 161.0」（11-25）は国内技術欄に2日以内候補があるため不採用
+- 続報として採用したもの: 日経「日経平均が続伸、1211円高の5万8711円」— 26日の反発（11-27トライアル版）からさらに1211円高となったことが新しい展開
+- ⭐の次点と、選ばなかった理由: 1Passwordの顧客情報流出 — 金庫の中身は侵害されておらず顧客側の対応は不要とされるため、対応が必要なCactiの未修正ゼロデイを優先した
+- 使ったトークン量(分かれば): 不明
+- 困ったこと・手順どおりにできなかったこと:
+  - ブリーフィング本体は check.sh PASS（2回目）で 06:33 にコミット（b31cb68）したが、push がプロキシ経由の SSH の Connection reset（198.19.0.1 port 3128）で3回連続失敗した（06:33、06:34、06:36）。HTTPS 経由のプロキシは 200 を返しており、SSH の CONNECT トンネルだけがリセットされる状態だった。11-27朝の 07:13〜07:16 にも同じ連続失敗が記録されている
+  - ポート22での SSH 接続確認を試みたが、exec セッションが消滅し、確認できた時点で 07:07 と期限（06:55）を過ぎていた。規定どおり後追い push はせず、未完走として記録する。ブリーフィング（b31cb68）と本 run-log はローカルにコミット済みで、リモートには未 push
+  - AI最新動向は、見つかった候補がすべて過去の公式版・トライアル版との重複だったため「本日の更新なし」とした。NewsPicks・Hacker News(AI)・Show HN・Publickey・InfoQ は未確認のため候補数 0 と記載した
+  - 収集サブエージェント2件は両方とも表を返した。THN「Cacti」「1Password」の URL は親側で検索して原文の URL と一致することを確認したうえで採用した
